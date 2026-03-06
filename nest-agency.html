@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nest — Digital Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --black:#080807;
+  --dark:#0e0e0c;
+  --card:#111110;
+  --off-white:#f0ece3;
+  --cream:#c8c3b8;
+  --muted:#6a6760;
+  --accent:#c8f060;
+  --accent2:#60d4f0;
+  --border:rgba(255,255,255,0.07);
+  --border-hover:rgba(255,255,255,0.14);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--black);
+  color:var(--off-white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+/* grain */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:999;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  padding:20px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(8,8,7,0.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.logo{
+  font-family:'Syne',sans-serif;
+  font-size:1.5rem;
+  font-weight:800;
+  letter-spacing:-0.02em;
+  color:var(--off-white);
+  text-decoration:none;
+}
+
+.logo span{color:var(--accent)}
+
+.nav-links{
+  display:flex;
+  gap:32px;
+  list-style:none;
+}
+
+.nav-links a{
+  font-size:0.82rem;
+  font-weight:500;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-decoration:none;
+  transition:color 0.2s;
+}
+
+.nav-links a:hover{color:var(--off-white)}
+
+.nav-cta{
+  background:var(--accent);
+  color:var(--black)!important;
+  padding:9px 20px;
+  border-radius:8px;
+  font-family:'Syne',sans-serif!important;
+  font-weight:700!important;
+  transition:opacity 0.2s!important;
+}
+
+.nav-cta:hover{opacity:0.85;color:var(--black)!important}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--off-white);border-radius:2px;transition:all 0.3s}
+
+@media(max-width:700px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(8,8,7,0.97);flex-direction:column;padding:24px 40px;gap:20px;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  nav{padding:18px 24px}
+}
+
+/* ── HERO ── */
+#home{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:140px 40px 80px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-glow{
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(200,240,96,0.07) 0%, transparent 70%);
+  top:-100px;right:-100px;
+  pointer-events:none;
+}
+
+.hero-glow2{
+  position:absolute;
+  width:400px;height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(96,212,240,0.05) 0%, transparent 70%);
+  bottom:0;left:10%;
+  pointer-events:none;
+}
+
+.hero-inner{max-width:1100px;margin:0 auto;width:100%}
+
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:0.72rem;
+  font-weight:500;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:28px;
+  opacity:0;
+  animation:fadeUp 0.8s 0.1s ease forwards;
+}
+
+.hero-eyebrow::before{
+  content:'';
+  display:block;
+  width:24px;height:1px;
+  background:var(--accent);
+}
+
+h1.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,8vw,6.5rem);
+  font-weight:800;
+  line-height:0.95;
+  letter-spacing:-0.03em;
+  margin-bottom:28px;
+  opacity:0;
+  animation:fadeUp 0.8s 0.2s ease forwards;
+}
+
+h1.hero-title em{
+  font-style:normal;
+  color:var(--accent);
+  position:relative;
+  display:inline-block;
+}
+
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.15rem);
+  font-weight:300;
+  color:var(--cream);
+  max-width:520px;
+  line-height:1.7;
+  margin-bottom:44px;
+  opacity:0;
+  animation:fadeUp 0.8s 0.35s ease forwards;
+}
+
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  opacity:0;
+  animation:fadeUp 0.8s 0.5s ease forwards;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:14px 28px;
+  border-radius:10px;
+  font-family:'Syne',sans-serif;
+  font-size:0.82rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  border:none;
+  text-decoration:none;
+  transition:all 0.22s ease;
+}
+
+.btn-accent{background:var(--accent);color:var(--black)}
+.btn-accent:hover{opacity:0.88;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--off-white);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--border-hover);transform:translateY(-1px)}
+
+.hero-stats{
+  display:flex;
+  gap:48px;
+  margin-top:72px;
+  padding-top:40px;
+  border-top:1px solid var(--border);
+  flex-wrap:wrap;
+  opacity:0;
+  animation:fadeUp 0.8s 0.65s ease forwards;
+}
+
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:2rem;
+  font-weight:800;
+  color:var(--off-white);
+  letter-spacing:-0.03em;
+}
+
+.stat-num span{color:var(--accent)}
+
+.stat-label{
+  font-size:0.78rem;
+  color:var(--muted);
+  margin-top:4px;
+  font-weight:400;
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap{
+  padding:20px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+  background:var(--dark);
+}
+
+.marquee-track{
+  display:flex;
+  gap:0;
+  animation:marquee 25s linear infinite;
+  width:max-content;
+}
+
+.marquee-item{
+  font-family:'Syne',sans-serif;
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:0 32px;
+  white-space:nowrap;
+}
+
+.marquee-item span{color:var(--accent);margin-right:32px}
+
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+section{padding:100px 40px}
+
+.section-inner{max-width:1100px;margin:0 auto}
+
+.section-label{
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:16px;
+  display:block;
+}
+
+h2.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,5vw,3.4rem);
+  font-weight:800;
+  letter-spacing:-0.025em;
+  line-height:1.05;
+  margin-bottom:16px;
+}
+
+.section-desc{
+  color:var(--cream);
+  font-size:1rem;
+  font-weight:300;
+  line-height:1.7;
+  max-width:500px;
+  margin-bottom:56px;
+}
+
+/* ── SERVICES ── */
+#services{background:var(--dark)}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:60px;
+}
+
+@media(max-width:900px){.services-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.services-grid{grid-template-columns:1fr}}
+
+.service-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:28px 24px;
+  transition:all 0.25s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.service-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(200,240,96,0.04),transparent);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+
+.service-card:hover{transform:translateY(-3px);border-color:var(--border-hover)}
+.service-card:hover::before{opacity:1}
+
+.service-icon{
+  font-size:1.6rem;
+  margin-bottom:16px;
+  display:block;
+}
+
+.service-name{
+  font-family:'Syne',sans-serif;
+  font-size:1rem;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.service-text{
+  font-size:0.83rem;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* ── PRICING ── */
+#pricing{background:var(--black)}
+
+.packages{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:50px;
+}
+
+@media(max-width:900px){.packages{grid-template-columns:1fr}}
+
+.pkg-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:32px 28px;
+  position:relative;
+  transition:all 0.25s ease;
+}
+
+.pkg-card:hover{transform:translateY(-3px);border-color:var(--border-hover)}
+.pkg-card.featured{border-color:var(--accent);background:#111f00}
+
+.pkg-badge{
+  position:absolute;
+  top:-12px;left:50%;
+  transform:translateX(-50%);
+  background:var(--accent);
+  color:var(--black);
+  font-family:'Syne',sans-serif;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  padding:4px 14px;
+  border-radius:99px;
+  white-space:nowrap;
+}
+
+.pkg-name{
+  font-family:'Syne',sans-serif;
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.pkg-price{
+  font-family:'Syne',sans-serif;
+  font-size:2.8rem;
+  font-weight:800;
+  letter-spacing:-0.03em;
+  line-height:1;
+}
+
+.pkg-price sup{font-size:1.1rem;vertical-align:super}
+.pkg-price sub{font-size:0.85rem;font-weight:400;color:var(--muted);vertical-align:baseline}
+
+.pkg-desc{font-size:0.8rem;color:var(--muted);margin:8px 0 22px;line-height:1.5}
+
+.pkg-divider{height:1px;background:var(--border);margin-bottom:20px}
+
+.pkg-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
+
+.pkg-features li{
+  display:flex;align-items:flex-start;gap:9px;
+  font-size:0.85rem;color:#c0bdb4;line-height:1.4;
+}
+
+.pkg-features li::before{
+  content:'✓';color:var(--accent);font-weight:700;
+  font-size:0.75rem;margin-top:2px;flex-shrink:0;
+}
+
+.featured .pkg-features li{color:#d4f09a}
+
+.pkg-btn{
+  display:block;width:100%;padding:13px;
+  border-radius:10px;text-align:center;
+  font-family:'Syne',sans-serif;font-size:0.8rem;
+  font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;border:none;text-decoration:none;
+  transition:all 0.2s;
+}
+
+.pkg-btn-accent{background:var(--accent);color:var(--black)}
+.pkg-btn-ghost{background:transparent;color:var(--off-white);border:1px solid var(--border)}
+.pkg-btn:hover{opacity:0.85;transform:scale(0.98)}
+
+/* addons */
+.addons-label{
+  font-size:0.7rem;font-weight:700;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--muted);
+  text-align:center;margin-bottom:18px;
+}
+
+.addons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.addons{grid-template-columns:1fr}}
+
+.addon{
+  background:#0e0e0d;border:1px solid var(--border);
+  border-radius:14px;padding:20px 22px;
+  transition:border-color 0.2s;
+}
+
+.addon:hover{border-color:var(--border-hover)}
+
+.addon-name{font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:700;margin-bottom:4px}
+.addon-price{font-size:0.75rem;color:var(--accent2);font-weight:500;margin-bottom:10px}
+
+.addon-items{list-style:none;display:flex;flex-direction:column;gap:4px}
+.addon-items li{font-size:0.77rem;color:var(--muted);padding-left:12px;position:relative}
+.addon-items li::before{content:'·';position:absolute;left:0;color:var(--accent2)}
+
+/* ── ABOUT ── */
+#about{background:var(--dark)}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+  align-items:center;
+}
+
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:40px}}
+
+.about-visual{
+  position:relative;
+  aspect-ratio:1;
+  max-width:420px;
+}
+
+.about-box{
+  width:100%;height:100%;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:5rem;
+  position:relative;
+  overflow:hidden;
+}
+
+.about-box::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 30%, rgba(200,240,96,0.08), transparent 60%);
+}
+
+.about-tag{
+  position:absolute;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 16px;
+  font-size:0.78rem;
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.about-tag.t1{bottom:-16px;right:-16px;color:var(--accent)}
+.about-tag.t2{top:-16px;left:-16px;color:var(--accent2)}
+
+.about-text h2{margin-bottom:20px}
+
+.about-body{
+  font-size:0.95rem;
+  color:var(--cream);
+  line-height:1.8;
+  font-weight:300;
+  margin-bottom:32px;
+}
+
+.about-body strong{color:var(--off-white);font-weight:500}
+
+.skills-list{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-bottom:36px;
+}
+
+.skill-tag{
+  background:rgba(200,240,96,0.08);
+  border:1px solid rgba(200,240,96,0.2);
+  color:var(--accent);
+  font-size:0.75rem;
+  font-weight:500;
+  padding:6px 14px;
+  border-radius:99px;
+  letter-spacing:0.04em;
+}
+
+/* ── CONTACT ── */
+#contact{background:var(--black)}
+
+.contact-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+  align-items:start;
+}
+
+@media(max-width:768px){.contact-wrap{grid-template-columns:1fr;gap:40px}}
+
+.contact-info{padding-top:8px}
+
+.contact-info h2{margin-bottom:16px}
+
+.contact-info p{
+  font-size:0.95rem;
+  color:var(--cream);
+  line-height:1.7;
+  font-weight:300;
+  margin-bottom:36px;
+}
+
+.contact-links{display:flex;flex-direction:column;gap:14px}
+
+.contact-link{
+  display:flex;align-items:center;gap:14px;
+  font-size:0.88rem;color:var(--cream);
+  text-decoration:none;
+  transition:color 0.2s;
+}
+
+.contact-link:hover{color:var(--accent)}
+
+.contact-link-icon{
+  width:38px;height:38px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+
+.form-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:36px 32px;
+}
+
+.form-row{display:flex;flex-direction:column;gap:14px}
+
+.form-group{display:flex;flex-direction:column;gap:6px}
+
+.form-label{
+  font-size:0.75rem;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+.form-input,.form-textarea{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 16px;
+  color:var(--off-white);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.92rem;
+  outline:none;
+  transition:border-color 0.2s;
+  width:100%;
+}
+
+.form-input:focus,.form-textarea:focus{border-color:rgba(200,240,96,0.4)}
+.form-textarea{resize:vertical;min-height:110px}
+
+.form-input::placeholder,.form-textarea::placeholder{color:var(--muted)}
+
+.form-submit{
+  width:100%;margin-top:6px;
+  padding:14px;
+  background:var(--accent);
+  color:var(--black);
+  border:none;
+  border-radius:10px;
+  font-family:'Syne',sans-serif;
+  font-size:0.82rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:opacity 0.2s,transform 0.2s;
+}
+
+.form-submit:hover{opacity:0.88;transform:translateY(-1px)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--dark);
+  border-top:1px solid var(--border);
+  padding:32px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.footer-logo{
+  font-family:'Syne',sans-serif;
+  font-size:1.1rem;
+  font-weight:800;
+  color:var(--off-white);
+  text-decoration:none;
+}
+
+.footer-logo span{color:var(--accent)}
+
+.footer-copy{
+  font-size:0.78rem;
+  color:var(--muted);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:480px){
+  section{padding:80px 24px}
+  nav{padding:16px 20px}
+  #home{padding:120px 24px 60px}
+  footer{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="logo">nest<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Digital Agency — Local & Ready</span>
+    <h1 class="hero-title">
+      We make your<br>business <em>impossible</em><br>to ignore.
+    </h1>
+    <p class="hero-sub">
+      Nest is a full-service digital agency handling everything from social media and content to design, video editing, and Google reviews — so you can focus on running your business.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-accent">Work With Us ↗</a>
+      <a href="#services" class="btn btn-ghost">See What We Do</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Done for you</div>
+      </div>
+      <div>
+        <div class="stat-num">Local<span>.</span></div>
+        <div class="stat-label">Always available in person</div>
+      </div>
+      <div>
+        <div class="stat-num">No<span> BS</span></div>
+        <div class="stat-label">Flat rates, real results</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Social Media <span>✦</span></span>
+    <span class="marquee-item">Content Strategy <span>✦</span></span>
+    <span class="marquee-item">Graphic Design <span>✦</span></span>
+    <span class="marquee-item">Video Editing <span>✦</span></span>
+    <span class="marquee-item">Google Reviews <span>✦</span></span>
+    <span class="marquee-item">Reels & Short-Form <span>✦</span></span>
+    <span class="marquee-item">Brand Identity <span>✦</span></span>
+    <span class="marquee-item">Local SEO <span>✦</span></span>
+    <span class="marquee-item">Community Management <span>✦</span></span>
+    <span class="marquee-item">Social Media <span>✦</span></span>
+    <span class="marquee-item">Content Strategy <span>✦</span></span>
+    <span class="marquee-item">Graphic Design <span>✦</span></span>
+    <span class="marquee-item">Video Editing <span>✦</span></span>
+    <span class="marquee-item">Google Reviews <span>✦</span></span>
+    <span class="marquee-item">Reels & Short-Form <span>✦</span></span>
+    <span class="marquee-item">Brand Identity <span>✦</span></span>
+    <span class="marquee-item">Local SEO <span>✦</span></span>
+    <span class="marquee-item">Community Management <span>✦</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <span class="section-label reveal">What We Do</span>
+    <h2 class="section-title reveal">Everything your<br>business needs online.</h2>
+    <p class="section-desc reveal">We handle the digital side from top to bottom. No need to juggle multiple vendors — Nest does it all.</p>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">📱</span>
+        <div class="service-name">Social Media Management</div>
+        <p class="service-text">We run your pages, post consistently, write your captions, and keep your audience engaged — across every platform.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🎨</span>
+        <div class="service-name">Design & Graphics</div>
+        <p class="service-text">Flyers, logos, story templates, ad creatives, menus — anything visual. Built to match your brand and stop the scroll.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🎬</span>
+        <div class="service-name">Video Editing & Reels</div>
+        <p class="service-text">Short-form video is the game right now. We edit your footage into Reels and TikToks that actually get views.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">⭐</span>
+        <div class="service-name">Google Reviews Strategy</div>
+        <p class="service-text">More reviews = higher ranking = more customers. We set up a simple system that gets your happy customers to leave reviews consistently.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">📊</span>
+        <div class="service-name">Content Strategy</div>
+        <p class="service-text">No guessing what to post. We build a real content plan tailored to your business, audience, and goals.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🏘️</span>
+        <div class="service-name">Community Management</div>
+        <p class="service-text">We handle your DMs, comments, and replies so your audience always feels heard — without you lifting a finger.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <span class="section-label reveal">Pricing</span>
+    <h2 class="section-title reveal">Simple, flat-rate<br>packages.</h2>
+    <p class="section-desc reveal">No contracts. No surprises. Pick what fits and we get to work.</p>
+
+    <div class="packages">
+      <div class="pkg-card reveal">
+        <p class="pkg-name">Starter</p>
+        <div class="pkg-price"><sup>$</sup>300<sub>/mo</sub></div>
+        <p class="pkg-desc">Perfect for getting your business on the map.</p>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-features">
+          <li>3–4 posts per week</li>
+          <li>Custom graphics & design</li>
+          <li>Caption writing</li>
+          <li>Content scheduling</li>
+          <li>Google review strategy</li>
+        </ul>
+        <a href="#contact" class="pkg-btn pkg-btn-ghost">Get Started</a>
+      </div>
+
+      <div class="pkg-card featured reveal">
+        <div class="pkg-badge">Most Popular</div>
+        <p class="pkg-name">Growth</p>
+        <div class="pkg-price"><sup>$</sup>600<sub>/mo</sub></div>
+        <p class="pkg-desc">For businesses ready to stand out and grow.</p>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-features">
+          <li>5–6 posts per week</li>
+          <li>Reels & short-form video editing</li>
+          <li>Full design suite (flyers, stories, ads)</li>
+          <li>Caption writing + hashtag strategy</li>
+          <li>Google reviews management</li>
+          <li>Monthly performance recap</li>
+        </ul>
+        <a href="#contact" class="pkg-btn pkg-btn-accent">Let's Grow</a>
+      </div>
+
+      <div class="pkg-card reveal">
+        <p class="pkg-name">Premium</p>
+        <div class="pkg-price"><sup>$</sup>1,000<sub>/mo</sub></div>
+        <p class="pkg-desc">Full-service. You run your business, we handle the rest.</p>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-features">
+          <li>Daily content + scheduling</li>
+          <li>Reels, edits & video content</li>
+          <li>Complete branding & design work</li>
+          <li>Google reviews + local SEO</li>
+          <li>Community management</li>
+          <li>Bi-weekly strategy calls</li>
+        </ul>
+        <a href="#contact" class="pkg-btn pkg-btn-ghost">Go Premium</a>
+      </div>
+    </div>
+
+    <p class="addons-label reveal">À La Carte Add-ons</p>
+    <div class="addons">
+      <div class="addon reveal">
+        <p class="addon-name">Design Only</p>
+        <p class="addon-price">Starting at $150/mo</p>
+        <ul class="addon-items">
+          <li>Flyers & promo graphics</li>
+          <li>Logo & brand assets</li>
+          <li>Menu or product design</li>
+        </ul>
+      </div>
+      <div class="addon reveal">
+        <p class="addon-name">Video Editing</p>
+        <p class="addon-price">Starting at $100/mo</p>
+        <ul class="addon-items">
+          <li>Reels & TikTok edits</li>
+          <li>Captions & transitions</li>
+          <li>Up to 8 videos/mo</li>
+        </ul>
+      </div>
+      <div class="addon reveal">
+        <p class="addon-name">Google Reviews Boost</p>
+        <p class="addon-price">$75 one-time setup</p>
+        <ul class="addon-items">
+          <li>Review request templates</li>
+          <li>QR code setup</li>
+          <li>Response strategy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-box">🪺
+          <div class="about-tag t1">Local & Available ✓</div>
+          <div class="about-tag t2">Ready to Work →</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-label reveal">About Nest</span>
+        <h2 class="section-title reveal">Built local.<br>Built to grow.</h2>
+        <p class="about-body reveal">
+          Nest is a <strong>local, independent digital agency</strong> — meaning when you work with us, you're working directly with the person doing the work. No middlemen, no outsourcing, no corporate runaround.<br><br>
+          I started Nest because too many good local businesses were being overlooked online — not because they weren't great, but because <strong>no one was telling their story right.</strong> That's what we fix.<br><br>
+          I'm right here in the area, so if you'd rather sit down over coffee and talk through it — that works too.
+        </p>
+        <div class="skills-list reveal">
+          <span class="skill-tag">Social Media</span>
+          <span class="skill-tag">Graphic Design</span>
+          <span class="skill-tag">Video Editing</span>
+          <span class="skill-tag">Content Strategy</span>
+          <span class="skill-tag">Google Reviews</span>
+          <span class="skill-tag">Reels & TikTok</span>
+          <span class="skill-tag">Branding</span>
+          <span class="skill-tag">Local SEO</span>
+        </div>
+        <a href="#contact" class="btn btn-accent reveal">Let's Connect ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <span class="section-label reveal">Contact</span>
+        <h2 class="section-title reveal">Let's talk<br>about your business.</h2>
+        <p class="reveal">No pressure, no pitch deck. Just a real conversation about where your business is at and how we can help. I'm local so in-person works too — whatever's easiest for you.</p>
+        <div class="contact-links reveal">
+          <a href="tel:+1XXXXXXXXXX" class="contact-link">
+            <div class="contact-link-icon">📞</div>
+            <span>[Your Phone Number]</span>
+          </a>
+          <a href="mailto:hello@nestagency.com" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            <span>[Your Email]</span>
+          </a>
+          <a href="#" class="contact-link">
+            <div class="contact-link-icon">📸</div>
+            <span>[Your Instagram]</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="John Smith">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Business Name</label>
+            <input type="text" class="form-input" placeholder="Smith's Barbershop">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone or Email</label>
+            <input type="text" class="form-input" placeholder="Best way to reach you">
+          </div>
+          <div class="form-group">
+            <label class="form-label">What do you need help with?</label>
+            <textarea class="form-textarea" placeholder="Tell me a little about your business and what you're looking for..."></textarea>
+          </div>
+          <button class="form-submit" onclick="handleSubmit(this)">Send It →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#home" class="footer-logo">nest<span>.</span></a>
+  <span class="footer-copy">© 2026 Nest Agency. All rights reserved.</span>
+</footer>
+
+<script>
+  // Mobile nav
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(btn) {
+    btn.textContent = '✓ Sent! I\'ll be in touch soon.';
+    btn.style.background = '#60d4f0';
+    btn.style.color = '#080807';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
